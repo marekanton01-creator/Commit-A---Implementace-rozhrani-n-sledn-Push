@@ -38,7 +38,7 @@ namespace ZakladInterface
             AktualizujStav();
         }
 
-        // Zapnutí vybraného zařízení
+        // Zapnutí vybraného zařízen
         private void BtnZapnout_Click(
             object sender, RoutedEventArgs e)
         {
