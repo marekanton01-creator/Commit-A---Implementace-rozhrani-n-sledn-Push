@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ZakladInterface.Tridy
+﻿namespace ZakladInterface.Tridy
 {
-    public class Ventilator
+    public class Ventilator : IZarizeni
     {
         public bool JeZapnuto { get; set; }
 

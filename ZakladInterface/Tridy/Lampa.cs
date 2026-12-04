@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ZakladInterface.Tridy
+﻿namespace ZakladInterface.Tridy
 {
-    public class Lampa
+    public class Lampa : IZarizeni
     {
         public bool JeZapnuto { get; set; }
 

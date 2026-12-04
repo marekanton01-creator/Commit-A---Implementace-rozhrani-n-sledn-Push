@@ -17,9 +17,19 @@ namespace ZakladInterface
     /// </summary>
     public partial class MainWindow : Window
     {
-        // Vytvoření dvou samostatných zařízení
-        Lampa lampa = new Lampa();
-        Ventilator ventilator = new Ventilator();
+        IZarizeni[] zarizeni =
+        {
+            new Lampa(),
+            new Ventilator(),
+            new Projektor()
+        };
+
+        string[] nazvyZarizeni =
+        {
+            "Lampa",
+            "Ventilátor",
+            "Projektor"
+        };
 
         public MainWindow()
         {
@@ -32,14 +42,7 @@ namespace ZakladInterface
         private void BtnZapnout_Click(
             object sender, RoutedEventArgs e)
         {
-            if (cmbZarizeni.SelectedIndex == 0)
-            {
-                lampa.Zapni();
-            }
-            else if (cmbZarizeni.SelectedIndex == 1)
-            {
-                ventilator.Zapni();
-            }
+            zarizeni[cmbZarizeni.SelectedIndex].Zapni();
 
             AktualizujStav();
         }
@@ -48,14 +51,7 @@ namespace ZakladInterface
         private void BtnVypnout_Click(
             object sender, RoutedEventArgs e)
         {
-            if (cmbZarizeni.SelectedIndex == 0)
-            {
-                lampa.Vypni();
-            }
-            else if (cmbZarizeni.SelectedIndex == 1)
-            {
-                ventilator.Vypni();
-            }
+            zarizeni[cmbZarizeni.SelectedIndex].Vypni();
 
             AktualizujStav();
         }
@@ -74,37 +70,20 @@ namespace ZakladInterface
         // Zobrazení aktuálního stavu
         private void AktualizujStav()
         {
+            IZarizeni vybraneZarizeni = zarizeni[cmbZarizeni.SelectedIndex];
+            string stav = vybraneZarizeni.JeZapnuto ? "zapnutý" : "vypnutý";
             if (cmbZarizeni.SelectedIndex == 0)
+                stav = vybraneZarizeni.JeZapnuto ? "zapnutá" : "vypnutá";
+            txtStav.Text = $"{nazvyZarizeni[cmbZarizeni.SelectedIndex]} je {stav}.";
+
+            StringBuilder prehled = new StringBuilder();
+            for (int i = 0; i < zarizeni.Length; i++)
             {
-                if (lampa.JeZapnuto)
-                    txtStav.Text = "Lampa je zapnutá.";
-                else
-                    txtStav.Text = "Lampa je vypnutá.";
-            }
-            else if (cmbZarizeni.SelectedIndex == 1)
-            {
-                if (ventilator.JeZapnuto)
-                    txtStav.Text = "Ventilátor je zapnutý.";
-                else
-                    txtStav.Text = "Ventilátor je vypnutý.";
+                string stavZarizeni = zarizeni[i].JeZapnuto ? "Zapnuto" : "Vypnuto";
+                prehled.AppendLine($"{nazvyZarizeni[i]}: {stavZarizeni}");
             }
 
-            string stavLampy;
-            string stavVentilatoru;
-
-            if (lampa.JeZapnuto)
-                stavLampy = "Zapnuto";
-            else
-                stavLampy = "Vypnuto";
-
-            if (ventilator.JeZapnuto)
-                stavVentilatoru = "Zapnuto";
-            else
-                stavVentilatoru = "Vypnuto";
-
-            txtPrehled.Text =
-                $"Lampa: {stavLampy}\n" +
-                $"Ventilátor: {stavVentilatoru}";
+            txtPrehled.Text = prehled.ToString().TrimEnd();
         }
     }
 }
