@@ -56,7 +56,7 @@ namespace ZakladInterface
             AktualizujStav();
         }
 
-        // Změna vybraného zařízení
+        
         private void CmbZarizeni_SelectionChanged(
             object sender, SelectionChangedEventArgs e)
         {
